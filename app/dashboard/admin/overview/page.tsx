@@ -4,7 +4,7 @@ import { apiFetch, money } from "@/lib/api";
 import { StatCard } from "@/components/ui/badge";
 function Bars({ data }: { data: [string, number][] }) {
   const max = Math.max(1, ...data.map(d => d[1]));
-  return <div className="mt-4 space-y-2">{data.map(([k, v]) => <div key={k} className="flex items-center gap-3 text-sm"><span className="w-36 capitalize">{k}</span><div className="h-4 flex-1 rounded-full bg-muted overflow-hidden"><div className="h-full bg-gradient-to-r from-red-600 to-orange-500" style={{ width: `${(v / max) * 100}%` }} /></div><span className="w-10 text-right">{v}</span></div>)}</div>;
+  return <div className="mt-4 space-y-2">{data.map(([k, v]) => <div key={k} className="flex items-center gap-3 text-sm"><span className="w-36 capitalize">{k}</span><div className="h-4 flex-1 rounded-full bg-muted overflow-hidden"><div className="h-full bg-gradient-to-r from-[#E63A22] to-[#F7941E] hover:from-[#06994C] hover:to-[#06994C]" style={{ width: `${(v / max) * 100}%` }} /></div><span className="w-10 text-right">{v}</span></div>)}</div>;
 }
 export default function AdminOverview() {
   const [s, setS] = useState<any>(null);

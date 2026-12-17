@@ -30,7 +30,7 @@ export default function VendorOrders() {
             <p className="text-xs text-muted-foreground">{fmtDate(o.createdAt)}</p>
           </div>
           <div className="flex flex-col items-end gap-2"><Badge value={o.status} /><span className="font-bold">{money(o.totalAmount)}</span>
-            {o.status === "pending" && <div className="flex gap-2"><Button size="sm" className="bg-emerald-600 text-white hover:bg-emerald-700" onClick={() => act(o._id, "accepted")}>Accept</Button><Button size="sm" variant="destructive" onClick={() => act(o._id, "rejected")}>Reject</Button></div>}
+            {o.status === "pending" && <div className="flex gap-2"><Button size="sm" className="bg-[#06994C] text-white hover:bg-[#05753B]" onClick={() => act(o._id, "accepted")}>Accept</Button><Button size="sm" variant="destructive" onClick={() => act(o._id, "rejected")}>Reject</Button></div>}
             {o.status === "accepted" && <Button size="sm" onClick={() => act(o._id, "completed")}>Mark Completed</Button>}
           </div>
         </div>

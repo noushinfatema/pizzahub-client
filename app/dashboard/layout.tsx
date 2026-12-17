@@ -56,10 +56,10 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   const nav = NAV[role] || NAV.customer;
   const Sidebar = (
     <div className="flex h-full flex-col">
-      <Link href="/" className="flex items-center gap-2 px-5 py-4 text-lg font-extrabold"><span className="grid size-9 place-items-center rounded-xl bg-gradient-to-br from-red-600 to-orange-500 text-white"><Pizza className="size-5" /></span>PizzaHub</Link>
+      <Link href="/" className="flex items-center gap-2 px-5 py-4 text-lg font-extrabold">{/* eslint-disable-next-line @next/next/no-img-element */}<img src="/logo.svg" alt="PizzaHub logo" className="size-11" /><span><span className="text-[#E63A22]">Pizza</span><span className="text-[#06994C]">Hub</span></span></Link>
       <nav className="flex-1 space-y-1 px-3">
         {nav.map(([label, href, Icon]) => (
-          <Link key={href} href={href} onClick={() => setMobile(false)} className={cn("flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium hover:bg-red-50 dark:hover:bg-zinc-800", pathname === href || pathname.startsWith(href + "/") ? "bg-red-600 text-white hover:bg-red-600" : "")}>
+          <Link key={href} href={href} onClick={() => setMobile(false)} className={cn("flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium hover:bg-[#FFF1D6] dark:hover:bg-zinc-800", pathname === href || pathname.startsWith(href + "/") ? "bg-[#E63A22] text-white hover:bg-[#E63A22]" : "")}>
             <Icon className="size-4" /> {label}
           </Link>
         ))}

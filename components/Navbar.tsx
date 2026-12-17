@@ -42,8 +42,9 @@ export default function Navbar() {
     <header className="sticky top-0 z-40 border-b bg-background/90 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 gap-3">
         <Link href="/" className="flex items-center gap-2 text-xl font-extrabold">
-          <span className="grid size-9 place-items-center rounded-xl bg-gradient-to-br from-red-600 to-orange-500 text-white"><Pizza className="size-5" /></span>
-          Pizza<span className="text-red-600 dark:text-orange-400">Hub</span>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/logo.svg" alt="PizzaHub logo" className="size-11" />
+          <span><span className="text-[#E63A22]">Pizza</span><span className="text-[#06994C]">Hub</span></span>
         </Link>
         <nav className="hidden md:flex items-center gap-6">
           <Link className={linkCls} href="/">Home</Link>
@@ -55,7 +56,7 @@ export default function Navbar() {
           {!user ? (
             <div className="hidden md:flex items-center gap-2">
               <Link className={linkCls} href="/sign-in">Sign In</Link>
-              <Link href="/sign-up" className="inline-flex h-9 items-center rounded-lg bg-gradient-to-r from-red-600 to-orange-500 px-4 text-sm font-medium text-white hover:opacity-90">Sign Up</Link>
+              <Link href="/sign-up" className="inline-flex h-9 items-center rounded-lg bg-gradient-to-r from-[#E63A22] to-[#F7941E] hover:from-[#06994C] hover:to-[#06994C] px-4 text-sm font-medium text-white hover:opacity-90">Sign Up</Link>
             </div>
           ) : (
             <div className="relative" ref={ref}>

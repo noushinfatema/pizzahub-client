@@ -37,7 +37,7 @@ export default function ProfileForm() {
       <div><Label>Location (area / city)</Label><Input value={form.location} onChange={set("location")} /></div>
       <div><Label>Profile Image</Label><Input type="file" accept="image/*" onChange={e => setFile(e.target.files?.[0] || null)} /></div>
       <p className="text-xs text-muted-foreground">Role and subscription cannot be changed here — they are managed securely by the server/admin.</p>
-      <Button type="submit" disabled={busy} className="bg-gradient-to-r from-red-600 to-orange-500 text-white hover:opacity-90">{busy ? "Saving…" : "Save Changes"}</Button>
+      <Button type="submit" disabled={busy} className="bg-gradient-to-r from-[#E63A22] to-[#F7941E] hover:from-[#06994C] hover:to-[#06994C] text-white hover:opacity-90">{busy ? "Saving…" : "Save Changes"}</Button>
     </form>
   );
 }

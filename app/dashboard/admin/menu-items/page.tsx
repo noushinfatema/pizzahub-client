@@ -35,7 +35,7 @@ export default function AdminMenu() {
               <td className="p-3">{it.category}</td><td className="p-3">{money(it.price)}</td><td className="p-3">{it.location}</td>
               <td className="p-3"><Badge value={it.status} />{it.isActive === false && <span className="block text-xs mt-1">inactive</span>}</td>
               <td className="p-3"><div className="flex flex-wrap gap-1.5">
-                {it.status !== "approved" && <Button size="sm" className="bg-emerald-600 text-white" onClick={() => act(it._id, "approved")}>Approve</Button>}
+                {it.status !== "approved" && <Button size="sm" className="bg-[#06994C] text-white hover:bg-[#05753B]" onClick={() => act(it._id, "approved")}>Approve</Button>}
                 {it.status !== "rejected" && <Button size="sm" variant="destructive" onClick={() => act(it._id, "rejected")}>Reject</Button>}
                 {it.status === "approved" && <Button size="sm" variant="outline" onClick={() => act(it._id, "inactive")}>Deactivate</Button>}
                 <Button size="sm" variant="ghost" onClick={() => del(it._id)}>Delete</Button>

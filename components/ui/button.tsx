@@ -7,11 +7,12 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground hover:bg-primary/80",
+        // Logo palette: tomato red #E63A22 -> amber #F7941E, basil green #06994C on hover
+        default: "bg-gradient-to-r from-[#E63A22] to-[#F7941E] text-white shadow-sm hover:from-[#06994C] hover:to-[#06994C]",
         outline:
-          "border-border bg-background hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:border-input dark:bg-input/30 dark:hover:bg-input/50",
+          "border-[#16233F]/30 bg-background text-[#16233F] hover:border-[#06994C] hover:bg-[#06994C]/10 hover:text-[#06994C] aria-expanded:bg-muted aria-expanded:text-foreground dark:border-input dark:bg-input/30 dark:hover:bg-input/50 dark:text-inherit",
         secondary:
-          "bg-secondary text-secondary-foreground hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)] aria-expanded:bg-secondary aria-expanded:text-secondary-foreground",
+          "bg-[#06994C] text-white hover:bg-[#05753B] aria-expanded:bg-[#06994C]",
         ghost:
           "hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50",
         destructive:

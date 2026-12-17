@@ -7,12 +7,19 @@ const styles: Record<string, string> = {
   cancelled: "bg-red-100 text-red-800 dark:bg-red-900/40 dark:text-red-200",
   inactive: "bg-zinc-200 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300",
   completed: "bg-blue-100 text-blue-800 dark:bg-blue-900/40 dark:text-blue-200",
-  premium: "bg-gradient-to-r from-red-600 to-orange-500 text-white",
+  premium: "bg-gradient-to-r from-[#E63A22] to-[#F7941E] hover:from-[#06994C] hover:to-[#06994C] text-white",
   free: "bg-zinc-200 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300",
   paid: "bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-200",
   vendor: "bg-orange-100 text-orange-800 dark:bg-orange-900/40 dark:text-orange-200",
   customer: "bg-blue-100 text-blue-800 dark:bg-blue-900/40 dark:text-blue-200",
   admin: "bg-purple-100 text-purple-800 dark:bg-purple-900/40 dark:text-purple-200",
+  // logo palette by category
+  "classic pizzas": "bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-200",
+  "vegetarian pizzas": "bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-200",
+  "meat lovers": "bg-red-100 text-red-800 dark:bg-red-900/40 dark:text-red-200",
+  "specialty / gourmet pizzas": "bg-orange-100 text-orange-800 dark:bg-orange-900/40 dark:text-orange-200",
+  "sides & appetizers": "bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-200",
+  "beverages & desserts": "bg-pink-100 text-pink-800 dark:bg-pink-900/40 dark:text-pink-200",
 };
 export function Badge({ value, className, children }: { value: string; className?: string; children?: React.ReactNode }) {
   return <span className={cn("inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold capitalize", styles[value?.toLowerCase()] || styles.inactive, className)}>{children ?? value}</span>;

@@ -23,10 +23,24 @@ export default function ItemDetails({ params }: { params: Promise<{ id: string }
   const [placing, setPlacing] = useState(false);
   const [me, setMe] = useState<any>(null);
 
+  // Details are for signed-in users only: logged-out visitors go to Sign In
+  // (and return to this item afterwards via callbackUrl — handled on the sign-in page).
   useEffect(() => {
+    if (!isPending && !session?.user) {
+      router.replace(`/sign-in?callbackUrl=${encodeURIComponent(`/menu/${id}`)}`);
+    }
+  }, [isPending, session?.user, id, router]);
+
+  useEffect(() => {
+    if (!session?.user) return; // don't even fetch the item until signed in
     apiFetch(`/api/menu/${id}`).then(r => setItem(r.data)).catch(e => setError(e.message));
-    if (session?.user) apiFetch("/api/me").then(r => setMe(r.data)).catch(() => {});
+    apiFetch("/api/me").then(r => setMe(r.data)).catch(() => {});
   }, [id, session?.user]);
+
+  // While the session is being checked — or if we're about to redirect — show no item content.
+  if (isPending || !session?.user) {
+    return <div className="p-16 text-center text-muted-foreground">Checking your sign-in…</div>;
+  }
 
   async function placeOrder(e: React.FormEvent) {
     e.preventDefault();
@@ -73,7 +87,7 @@ export default function ItemDetails({ params }: { params: Promise<{ id: string }
           <div><Label>Delivery Address</Label><Textarea required placeholder="House, road, area…" value={address} onChange={e => setAddress(e.target.value)} /></div>
           <div><Label>Additional Message / Special Instructions</Label><Textarea placeholder="Extra cheese, less spicy…" value={message} onChange={e => setMessage(e.target.value)} /></div>
           <p className="text-sm font-semibold">Total: {money(item.price * qty)} <span className="font-normal text-muted-foreground">(Demo Payment — pay the vendor on delivery; no online payment for customer orders.)</span></p>
-          <Button type="submit" disabled={placing || mine || me?.role === "admin" || isPending} className="w-full bg-gradient-to-r from-red-600 to-orange-500 text-white hover:opacity-90">
+          <Button type="submit" disabled={placing || mine || me?.role === "admin" || isPending} className="w-full bg-gradient-to-r from-[#E63A22] to-[#F7941E] hover:from-[#06994C] hover:to-[#06994C] text-white hover:opacity-90">
             {placing ? "Placing order…" : "Order Now"}
           </Button>
         </form>

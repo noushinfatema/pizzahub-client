@@ -21,7 +21,7 @@ export default function MyOrders() {
     try { await apiFetch(`/api/customer/orders/${id}/cancel`, { method: "PATCH" }); toast.success("Order cancelled"); load(); } catch (e: any) { toast.error(e.message); }
   }
   if (orders === null) return <p className="text-muted-foreground">Loading your orders…</p>;
-  if (!orders.length) return <EmptyState title="No orders yet" message="Your orders will appear here." action={<Link href="/menu"><Button className="mt-3 bg-gradient-to-r from-red-600 to-orange-500 text-white">Browse Menu</Button></Link>} />;
+  if (!orders.length) return <EmptyState title="No orders yet" message="Your orders will appear here." action={<Link href="/menu"><Button className="mt-3 bg-gradient-to-r from-[#E63A22] to-[#F7941E] hover:from-[#06994C] hover:to-[#06994C] text-white">Browse Menu</Button></Link>} />;
   return (
     <div className="space-y-4">
       {orders.map(o => (

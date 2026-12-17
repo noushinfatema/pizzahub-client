@@ -4,7 +4,7 @@ import { apiFetch, money } from "@/lib/api";
 import { StatCard, Badge } from "@/components/ui/badge";
 function Bars({ data }: { data: [string, number][] }) {
   const max = Math.max(1, ...data.map(d => d[1]));
-  return <div className="mt-4 space-y-2">{data.map(([k, v]) => <div key={k} className="flex items-center gap-3 text-sm"><span className="w-28 capitalize">{k}</span><div className="h-4 flex-1 rounded-full bg-muted overflow-hidden"><div className="h-full bg-gradient-to-r from-red-600 to-orange-500" style={{ width: `${(v / max) * 100}%` }} /></div><span className="w-8 text-right">{v}</span></div>)}</div>;
+  return <div className="mt-4 space-y-2">{data.map(([k, v]) => <div key={k} className="flex items-center gap-3 text-sm"><span className="w-28 capitalize">{k}</span><div className="h-4 flex-1 rounded-full bg-muted overflow-hidden"><div className="h-full bg-gradient-to-r from-[#E63A22] to-[#F7941E] hover:from-[#06994C] hover:to-[#06994C]" style={{ width: `${(v / max) * 100}%` }} /></div><span className="w-8 text-right">{v}</span></div>)}</div>;
 }
 export default function VendorOverview() {
   const [s, setS] = useState<any>(null);
@@ -12,7 +12,7 @@ export default function VendorOverview() {
   if (!s) return <p className="text-muted-foreground">Loading overview…</p>;
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center gap-2 rounded-2xl border bg-card p-4"><span className="font-semibold">Current plan:</span><Badge value={s.premium ? "premium" : "free"} /><span className="text-sm text-muted-foreground">{s.premium ? "Unlimited active items + featured placement." : "Free: max 3 active (approved) items."}</span></div>
+      <div className="flex flex-wrap items-center gap-2 rounded-2xl border bg-card p-4"><span className="font-semibold">Current plan:</span><Badge value={s.premium ? "premium" : "free"} /><span className="text-sm text-muted-foreground">{s.premium ? "Unlimited active items + featured placement." : "Free: max 3 items total (pending included)."}</span></div>
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard title="Total Menu Items" value={s.totalItems || 0} /><StatCard title="Active / Approved" value={s.activeItems || 0} /><StatCard title="Pending Items" value={s.pendingItems || 0} /><StatCard title="Incoming Orders" value={s.totalOrders || 0} />
         <StatCard title="Pending Orders" value={s.pendingOrders || 0} /><StatCard title="Accepted Orders" value={s.acceptedOrders || 0} /><StatCard title="Rejected" value={s.rejectedOrders || 0} /><StatCard title="Completed" value={s.completedOrders || 0} />

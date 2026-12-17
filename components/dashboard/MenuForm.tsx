@@ -40,8 +40,8 @@ export default function MenuForm({ itemId }: { itemId?: string }) {
       </div>
       <div><Label>Item Image (required, uploaded via ImgBB)</Label><Input type="file" accept="image/*" onChange={e => { const f = e.target.files?.[0]; if (f) { setFile(f); setPreview(URL.createObjectURL(f)); } }} />
         {preview && /* eslint-disable-next-line @next/next/no-img-element */ <img src={preview} alt="" className="mt-3 h-40 w-full rounded-xl object-cover" />}</div>
-      <p className="text-xs text-muted-foreground">New items start as <b>Pending</b> until an admin approves them. Free plan: max 3 approved/active items — upgrade to Premium for unlimited.</p>
-      <Button type="submit" disabled={busy} className="bg-gradient-to-r from-red-600 to-orange-500 text-white hover:opacity-90">{busy ? "Saving…" : itemId ? "Update Item" : "Add Menu Item"}</Button>
+      <p className="text-xs text-muted-foreground">New items start as <b>Pending</b> until an admin approves them. Free plan: you can create at most 3 items in total (pending ones included) — upgrade to Premium for unlimited.</p>
+      <Button type="submit" disabled={busy} className="bg-gradient-to-r from-[#E63A22] to-[#F7941E] hover:from-[#06994C] hover:to-[#06994C] text-white hover:opacity-90">{busy ? "Saving…" : itemId ? "Update Item" : "Add Menu Item"}</Button>
     </form>
   );
 }

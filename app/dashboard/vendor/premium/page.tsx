@@ -22,13 +22,13 @@ export default function PremiumPage() {
   return (
     <div className="space-y-6 max-w-3xl">
       <div className="grid gap-4 md:grid-cols-2">
-        <div className="rounded-2xl border bg-card p-6"><h3 className="font-bold">Free</h3><p className="mt-1 text-2xl font-extrabold">$0</p><ul className="mt-3 space-y-1.5 text-sm text-muted-foreground">{["Max 3 active menu items", "Basic vendor dashboard", "Order management"].map(f => <li key={f} className="flex gap-2"><Check className="size-4 text-emerald-600" />{f}</li>)}</ul>{!premium && <p className="mt-3 text-sm font-semibold">Current plan</p>}</div>
+        <div className="rounded-2xl border bg-card p-6"><h3 className="font-bold">Free</h3><p className="mt-1 text-2xl font-extrabold">$0</p><ul className="mt-3 space-y-1.5 text-sm text-muted-foreground">{["Max 3 menu items total", "Basic vendor dashboard", "Order management"].map(f => <li key={f} className="flex gap-2"><Check className="size-4 text-emerald-600" />{f}</li>)}</ul>{!premium && <p className="mt-3 text-sm font-semibold">Current plan</p>}</div>
         <div className="rounded-2xl border-2 border-red-500 bg-card p-6 relative">
           <span className="absolute -top-3 right-4"><Badge value="premium">Premium</Badge></span>
           <h3 className="font-bold flex items-center gap-2"><Crown className="size-5 text-orange-500" /> Premium</h3>
           <p className="mt-1 text-2xl font-extrabold">One-time payment</p>
           <ul className="mt-3 space-y-1.5 text-sm text-muted-foreground">{["Unlimited active menu items", "Premium vendor badge", "Featured placement on homepage", "All Free features"].map(f => <li key={f} className="flex gap-2"><Check className="size-4 text-emerald-600" />{f}</li>)}</ul>
-          {premium ? <p className="mt-4 font-semibold text-emerald-600">Premium is active on your account ✓</p> : <Button onClick={upgrade} disabled={busy} className="mt-4 w-full bg-gradient-to-r from-red-600 to-orange-500 text-white hover:opacity-90">{busy ? "Redirecting to Stripe…" : "Upgrade to Premium"}</Button>}
+          {premium ? <p className="mt-4 font-semibold text-emerald-600">Premium is active on your account ✓</p> : <Button onClick={upgrade} disabled={busy} className="mt-4 w-full bg-gradient-to-r from-[#E63A22] to-[#F7941E] hover:from-[#06994C] hover:to-[#06994C] text-white hover:opacity-90">{busy ? "Redirecting to Stripe…" : "Upgrade to Premium"}</Button>}
         </div>
       </div>
       <div className="rounded-2xl border bg-card p-5"><h3 className="font-bold">Payment history</h3>

@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" role="img" aria-label="PizzaHub logo">
+  <defs>
+    <radialGradient id="sun" cx="50%" cy="40%" r="70%">
+      <stop offset="0%" stop-color="#FFC65C"/><stop offset="55%" stop-color="#F7941E"/><stop offset="100%" stop-color="#ED7A0E"/>
+    </radialGradient>
+    <linearGradient id="crust" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#EFBE78"/><stop offset="100%" stop-color="#C97F3D"/>
+    </linearGradient>
+    <path id="topArc" d="M140,330 Q500,150 860,330" fill="none"/>
+    <path id="bottomArc" d="M205,640 Q500,880 795,640" fill="none"/>
+  </defs>
+
+  <!-- cream square background (matches the pasted logo) -->
+  <rect width="1000" height="1000" fill="#F8F4EC"/>
+
+  <!-- orange sun badge -->
+  <circle cx="500" cy="525" r="335" fill="url(#sun)"/>
+  <g stroke="#FFD98A" stroke-width="7" stroke-linecap="round" opacity="0.9">
+    <line x1="500" y1="215" x2="500" y2="255"/><line x1="295" y1="270" x2="320" y2="305"/>
+    <line x1="705" y1="270" x2="680" y2="305"/><line x1="195" y1="470" x2="235" y2="487"/>
+    <line x1="805" y1="470" x2="765" y2="487"/><line x1="295" y1="750" x2="320" y2="718"/>
+    <line x1="705" y1="750" x2="680" y2="718"/>
+  </g>
+
+  <!-- steam -->
+  <path d="M415 430 q-28 -45 0 -90 q26 -42 4 -80" fill="none" stroke="#FFF3D6" stroke-width="12" stroke-linecap="round"/>
+  <path d="M458 422 q-24 -40 0 -82 q22 -38 4 -70" fill="none" stroke="#FFF3D6" stroke-width="10" stroke-linecap="round"/>
+
+  <!-- big diagonal pizza slice, tip bottom-left, crust top-right -->
+  <g transform="rotate(-18 500 540)">
+    <path d="M270 400 Q500 330 730 400 L545 770 Q500 815 455 770 Z" fill="#FFD66E" stroke="#F8F4EC" stroke-width="14" stroke-linejoin="round"/>
+    <path d="M270 400 Q500 330 730 400 L545 770 Q500 815 455 770 Z" fill="none" stroke="#B96A25" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M270 400 Q500 330 730 400 L712 455 Q500 392 288 455 Z" fill="url(#crust)" stroke="#B96A25" stroke-width="6" stroke-linejoin="round"/>
+    <g fill="#C1271B" stroke="#8F1D12" stroke-width="5">
+      <ellipse cx="415" cy="495" rx="42" ry="34" transform="rotate(-18 415 495)"/>
+      <ellipse cx="585" cy="515" rx="42" ry="34" transform="rotate(12 585 515)"/>
+      <ellipse cx="500" cy="585" rx="40" ry="32" transform="rotate(-8 500 585)"/>
+      <ellipse cx="400" cy="615" rx="36" ry="29" transform="rotate(20 400 615)"/>
+    </g>
+    <g fill="#2E9E4F" stroke="#1B6B34" stroke-width="2">
+      <ellipse cx="520" cy="545" rx="30" ry="15" transform="rotate(-28 520 545)"/>
+      <ellipse cx="552" cy="568" rx="27" ry="13" transform="rotate(32 552 568)"/>
+      <ellipse cx="470" cy="640" rx="24" ry="12" transform="rotate(-42 470 640)"/>
+      <ellipse cx="435" cy="690" rx="20" ry="10" transform="rotate(18 435 690)"/>
+    </g>
+    <!-- cheese drips -->
+    <path d="M430 700 q10 70 -8 118 q34 14 52 -22 q16 58 58 42 q14 -48 -4 -104 q-50 26 -98 -34z" fill="#FFD66E" stroke="#B96A25" stroke-width="4"/>
+  </g>
+  <path d="M270 470 l10 24 25 3 -18 17 5 24 -22 -12 -21 12 4 -24 -17 -17 24 -3z" fill="#fff"/>
+  <path d="M725 590 l9 21 22 3 -16 15 4 21 -19 -11 -19 11 4 -21 -16 -15 22 -3z" fill="#fff"/>
+
+  <!-- basil sprigs + stars on the sides -->
+  <g fill="#2E9E4F" stroke="#1B6B34" stroke-width="3">
+    <ellipse cx="135" cy="500" rx="42" ry="22" transform="rotate(-35 135 500)"/>
+    <ellipse cx="182" cy="478" rx="40" ry="20" transform="rotate(22 182 478)"/>
+    <ellipse cx="138" cy="542" rx="38" ry="19" transform="rotate(14 138 542)"/>
+    <ellipse cx="865" cy="500" rx="42" ry="22" transform="rotate(35 865 500)"/>
+    <ellipse cx="818" cy="478" rx="40" ry="20" transform="rotate(-22 818 478)"/>
+    <ellipse cx="862" cy="542" rx="38" ry="19" transform="rotate(-14 862 542)"/>
+  </g>
+  <path d="M185 410 l7 17 18 2 -13 12 3 17 -15 -9 -15 9 3 -17 -13 -12 18 -2z" fill="#F7941E"/>
+  <path d="M815 410 l7 17 18 2 -13 12 3 17 -15 -9 -15 9 3 -17 -13 -12 18 -2z" fill="#F7941E"/>
+  <path d="M185 575 l7 17 18 2 -13 12 3 17 -15 -9 -15 9 3 -17 -13 -12 18 -2z" fill="#F7941E"/>
+  <path d="M815 575 l7 17 18 2 -13 12 3 17 -15 -9 -15 9 3 -17 -13 -12 18 -2z" fill="#F7941E"/>
+
+  <!-- top ribbon banner with folded ends -->
+  <path d="M110 300 Q500 110 890 300 L835 385 Q500 225 165 385 Z" fill="#FFF7E8" stroke="#16233F" stroke-width="9" stroke-linejoin="round"/>
+  <path d="M110 300 L55 375 L150 382 L165 470 L205 375" fill="#FFF7E8" stroke="#16233F" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M890 300 L945 375 L850 382 L835 470 L795 375" fill="#FFF7E8" stroke="#16233F" stroke-width="8" stroke-linejoin="round"/>
+  <g stroke="#E9B872" stroke-width="4" stroke-linecap="round">
+    <line x1="150" y1="322" x2="172" y2="348"/><line x1="168" y1="316" x2="190" y2="342"/><line x1="186" y1="312" x2="208" y2="338"/>
+    <line x1="850" y1="322" x2="828" y2="348"/><line x1="832" y1="316" x2="810" y2="342"/><line x1="814" y1="312" x2="792" y2="338"/>
+  </g>
+  <text font-family="Georgia,'Times New Roman',serif" font-size="118" font-weight="800" font-style="italic">
+    <textPath href="#topArc" startOffset="50%" text-anchor="middle"><tspan fill="#E63A22">Pizza</tspan><tspan fill="#06994C">Hub</tspan></textPath>
+  </text>
+
+  <!-- bottom ribbon banner with curved text (as pasted) -->
+  <path d="M165 615 Q500 865 835 615 L775 715 Q500 935 225 715 Z" fill="#FFF7E8" stroke="#16233F" stroke-width="9" stroke-linejoin="round"/>
+  <path d="M165 615 L120 700 L205 692 L225 715" fill="#FFF7E8" stroke="#16233F" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M835 615 L880 700 L795 692 L775 715" fill="#FFF7E8" stroke="#16233F" stroke-width="8" stroke-linejoin="round"/>
+  <text font-family="Georgia,serif" font-size="42" font-weight="700" letter-spacing="3" fill="#16233F">
+    <textPath href="#bottomArc" startOffset="50%" text-anchor="middle">PIZZA ORDERING &amp; DELIVERY PLATFORM</textPath>
+  </text>
+</svg>

@@ -13,7 +13,7 @@ export default function MyMenu() {
   async function del(id: string) { if (!confirm("Delete this item?")) return; try { await apiFetch(`/api/vendor/menu/${id}`, { method: "DELETE" }); toast.success("Deleted"); load(); } catch (e: any) { toast.error(e.message); } }
   async function toggle(it: any) { try { await apiFetch(`/api/vendor/menu/${it._id}/availability`, { method: "PATCH", body: JSON.stringify({ isActive: it.isActive === false }) }); load(); } catch (e: any) { toast.error(e.message); } }
   if (items === null) return <p className="text-muted-foreground">Loading your menu…</p>;
-  if (!items.length) return <EmptyState title="No menu items yet" message="Add your first pizza — it will be pending until admin approval." action={<Link href="/dashboard/vendor/menu/new"><Button className="mt-3 bg-gradient-to-r from-red-600 to-orange-500 text-white">Add Menu Item</Button></Link>} />;
+  if (!items.length) return <EmptyState title="No menu items yet" message="Add your first pizza — it will be pending until admin approval." action={<Link href="/dashboard/vendor/menu/new"><Button className="mt-3 bg-gradient-to-r from-[#E63A22] to-[#F7941E] hover:from-[#06994C] hover:to-[#06994C] text-white">Add Menu Item</Button></Link>} />;
   return (
     <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
       {items.map(it => (

@@ -49,7 +49,7 @@ Demo accounts (seeded locally): `admin@pizzahub.local / Admin1234`,
 - `transactions`: vendorId, plan, amount, currency, stripeSessionId (unique),
   stripePaymentIntentId, priceId, status, createdAt, verifiedAt
 
-Free plan rule: max **3 approved/active** menu items; Premium = unlimited + featured.
+Free plan rule: a non-Premium vendor can **create at most 3 items in total** (pending included — enforced in `POST /api/vendor/menu`); Premium = unlimited + featured.
 New items start `pending`; editing an approved item sends it back to `pending`.
 
 ## API groups (all on Express, port 8000)

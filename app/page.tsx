@@ -22,16 +22,21 @@ export default function Home() {
   return (
     <div>
       {/* Hero */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-red-950 via-red-700 to-orange-600 text-white">
+      <section className="relative overflow-hidden bg-[#1B1E24] text-white">
+        {/* cropped pizza plates at the edges, like a dark bistro banner */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=1800&q=80" alt="" className="absolute inset-0 h-full w-full object-cover opacity-25" />
-        <div className="relative mx-auto max-w-7xl px-4 py-20 md:py-28">
+        <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=900&q=80" alt="" className="absolute -left-40 top-1/2 hidden size-[430px] -translate-y-1/2 rounded-full object-cover opacity-90 shadow-2xl md:block" />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=900&q=80" alt="" className="absolute -right-40 top-1/2 hidden size-[430px] -translate-y-1/2 rounded-full object-cover opacity-90 shadow-2xl md:block" />
+        <div className="relative mx-auto max-w-3xl px-4 py-20 text-center md:py-28">
           <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-            <h1 className="max-w-2xl text-4xl md:text-6xl font-extrabold leading-tight">Hot &amp; Fresh Pizza Delivered to Your Door</h1>
-            <p className="mt-4 max-w-xl text-red-50/90">Discover local pizza shops, browse their menus, and order your favourites — classic, veggie, meat lovers and gourmet specials.</p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/menu" className="rounded-full bg-white px-6 py-3 font-semibold text-red-700 hover:bg-red-50">Explore Pizza Menu</Link>
-              <Link href="/sign-up" className="rounded-full border border-white/60 px-6 py-3 font-semibold hover:bg-white/10">Open a Restaurant</Link>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/logo.svg" alt="PizzaHub" className="mx-auto mb-5 size-28 rounded-2xl shadow-xl ring-4 ring-white/20" />
+            <h1 className="text-4xl font-black leading-[1.08] tracking-tight md:text-6xl">Hot &amp; Fresh Pizza Delivered to Your Door</h1>
+            <p className="mx-auto mt-4 max-w-xl text-white/75">Discover local pizza shops, browse their menus, and order your favourites — classic, veggie, meat lovers and gourmet specials.</p>
+            <div className="mt-8 flex flex-wrap justify-center gap-3">
+              <Link href="/menu" className="rounded-full bg-[#E63A22] px-7 py-3 font-semibold text-white shadow-lg shadow-red-900/40 transition hover:bg-[#C92E18] hover:-translate-y-0.5">Explore Pizza Menu</Link>
+              <Link href="/sign-up" className="rounded-full border-2 border-[#2FBF71] px-7 py-3 font-semibold text-[#2FBF71] transition hover:bg-[#2FBF71] hover:text-[#101623]">Open a Restaurant</Link>
             </div>
           </motion.div>
         </div>
@@ -51,7 +56,7 @@ export default function Home() {
       </section>
 
       {/* Categories */}
-      <section className="bg-orange-50 dark:bg-zinc-900 py-14">
+      <section className="bg-[#FFF1D6] dark:bg-zinc-900 py-14">
         <div className="mx-auto max-w-7xl px-4">
           <h2 className="text-3xl font-extrabold">Pizza Categories</h2><p className="text-muted-foreground mt-1">Explore by craving.</p>
           <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -81,20 +86,21 @@ export default function Home() {
           <h2 className="text-3xl font-extrabold">How PizzaHub Works</h2>
           <ol className="mt-6 space-y-4">
             {[["Browse & search", "Filter by category, location and price on the Browse Menu page."], ["Sign in & order", "Pick a delivery date and address, add a note for the kitchen."], ["Vendor accepts", "The shop accepts or rejects your order in real time."], ["Track in dashboard", "Follow status changes from your Customer Dashboard."]].map(([t, d], i) => (
-              <li key={t} className="flex gap-3"><span className="grid size-9 shrink-0 place-items-center rounded-full bg-gradient-to-br from-red-600 to-orange-500 font-bold text-white">{i + 1}</span><div><p className="font-semibold">{t}</p><p className="text-sm text-muted-foreground">{d}</p></div></li>
+              <li key={t} className="flex gap-3"><span className="grid size-9 shrink-0 place-items-center rounded-full bg-gradient-to-br from-[#E63A22] to-[#F7941E] font-bold text-white">{i + 1}</span><div><p className="font-semibold">{t}</p><p className="text-sm text-muted-foreground">{d}</p></div></li>
             ))}
           </ol>
-          <Link href="/menu" className="mt-6 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-red-600 to-orange-500 px-6 py-3 font-semibold text-white"><Pizza className="size-4" /> Order Now</Link>
+          <Link href="/menu" className="mt-6 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#E63A22] to-[#F7941E] hover:from-[#06994C] hover:to-[#06994C] px-6 py-3 font-semibold text-white"><Pizza className="size-4" /> Order Now</Link>
         </div>
       </section>
 
       {/* Testimonials */}
-      <section className="bg-red-950 text-white py-14">
-        <div className="mx-auto max-w-7xl px-4">
+      <section className="relative overflow-hidden bg-cover bg-center text-white py-14 [background-attachment:fixed]" style={{ backgroundImage: "url(https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=1800&q=80)" }}>
+        <span className="absolute inset-0 bg-[#101623]/85" />
+        <div className="relative mx-auto max-w-7xl px-4">
           <h2 className="text-3xl font-extrabold">Pizza Lovers Say</h2>
           <div className="mt-8 grid gap-6 md:grid-cols-3">
             {[["“The Margherita arrived piping hot. Tracking the order status was so easy.”", "— Nusrat, Dhanmondi"], ["“As a vendor, approvals keep my menu clean and orders come straight to my dashboard.”", "— Demo Slice House"], ["“Filters by location and price make weeknight pizza a two-minute decision.”", "— Arif, Uttara"]].map(([q, a]) => (
-              <figure key={a} className="rounded-2xl bg-white/10 p-6"><blockquote>{q}</blockquote><figcaption className="mt-3 text-sm text-red-100/80">{a}</figcaption></figure>
+              <figure key={a} className="rounded-2xl bg-white/10 backdrop-blur p-6 transition hover:-translate-y-1 hover:bg-white/15"><blockquote>{q}</blockquote><figcaption className="mt-3 text-sm text-amber-200/90">{a}</figcaption></figure>
             ))}
           </div>
         </div>

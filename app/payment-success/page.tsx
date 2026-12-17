@@ -36,7 +36,7 @@ function Inner() {
       <h1 className="mt-4 text-3xl font-extrabold">{state === "done" ? "Payment Successful!" : state === "error" ? "Verification Issue" : "Processing Payment…"}</h1>
       <p className="mt-3 text-muted-foreground">{msg}</p>
       <div className="mt-6 flex justify-center gap-3 flex-wrap">
-        <Link href="/dashboard/vendor/premium"><Button className="bg-gradient-to-r from-red-600 to-orange-500 text-white">View Premium Status</Button></Link>
+        <Link href="/dashboard/vendor/premium"><Button className="bg-gradient-to-r from-[#E63A22] to-[#F7941E] hover:from-[#06994C] hover:to-[#06994C] text-white">View Premium Status</Button></Link>
         <Link href="/dashboard/vendor/menu/new"><Button variant="outline">Add a Menu Item</Button></Link>
       </div>
     </div>
