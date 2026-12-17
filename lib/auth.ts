@@ -26,9 +26,12 @@ export const auth = betterAuth({
     client,
   }),
   baseURL: process.env.BETTER_AUTH_URL as string ,
-  trustedOrigins: [
-    "http://localhost:3000",
-    "https://pizzahub-sage.vercel.app",
+  trustedOrigins: [  
+  "http://localhost:3000",
+  "https://pizzahub-sage.vercel.app",
+  "https://pizzahub-frontend-ggda9cmkx-personal-team-7178.vercel.app",
+  "https://*.vercel.app",
+
   ],
   emailAndPassword: {
     enabled: true,
