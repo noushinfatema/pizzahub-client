@@ -25,7 +25,7 @@ export const auth = betterAuth({
   database: mongodbAdapter(db, {
     client,
   }),
-  baseURL: process.env.BETTER_AUTH_URL || "http://localhost:8000",
+  baseURL: process.env.BETTER_AUTH_URL as string ,
   trustedOrigins: [
     "http://localhost:3000",
     "https://pizzahub-sage.vercel.app",
@@ -35,6 +35,7 @@ export const auth = betterAuth({
   },
   socialProviders: {
     google: {
+        prompt: "select_account", 
       clientId: process.env.GOOGLE_CLIENT_ID as string,
       clientSecret: process.env.GOOGLE_CLIENT_SECRET as string,
     },
