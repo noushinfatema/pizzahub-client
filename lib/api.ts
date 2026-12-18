@@ -1,4 +1,7 @@
-const BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+// Strip trailing slashes: a trailing-slash env value (e.g. "https://api.vercel.app/")
+// would produce "//api/..." URLs, which Vercel 308-redirects — and browsers reject
+// preflight redirects, breaking every request with "Failed to fetch".
+const BASE = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000").replace(/\/+$/, "");
 
 export const CATEGORIES = [
   "Classic Pizzas",

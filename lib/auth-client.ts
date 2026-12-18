@@ -1,10 +1,11 @@
 import { createAuthClient } from "better-auth/react";
 import { jwtClient } from "better-auth/client/plugins";
 
-const baseURL =
+const baseURL = (
   process.env.NEXT_PUBLIC_BETTER_AUTH_URL ||
   process.env.NEXT_PUBLIC_API_URL ||
-  "http://localhost:8000";
+  "http://localhost:8000"
+).replace(/\/+$/, "");
 
 export const authClient = createAuthClient({
   baseURL,
