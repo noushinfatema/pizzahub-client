@@ -6,7 +6,7 @@ Vendors upgrade to **Premium** (one-time Stripe payment, verified server-side,
 **no webhooks**) for unlimited items, a badge and featured placement.
 Customer orders are **Demo Payment** (pay on delivery) — no real charge.
 
-- **Live site:** _add your Vercel URL after deployment_
+- **Live site:** https://pizzahub-frontend-cyan.vercel.app
 - **Client repo:** https://github.com/noushinfatema/pizzahub-client
 - **Server repo:** https://github.com/noushinfatema/pizzahub-server
 
